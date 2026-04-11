@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashController;
+use App\Http\Controllers\DashMhsController;
 use App\Http\Controllers\MhsController;
 use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\DosenController;
@@ -44,4 +45,13 @@ Route::middleware(['auth','role:admin'])->group(function () {
 
 });
 
+Route::prefix('mhs')->middleware(['auth','role:mahasiswa'])->group(function () {
+    Route::get('dashboard',[DashMhsController::class, 'index'])->name('mhs.dashboard');
+    Route::get('getaktivitasmhs',[DashMhsController::class, 'getaktivitasmhs'])->name('mhs.getaktivitasmhs');
+    Route::get('getrekapaktivitasmhs',[DashMhsController::class, 'getrekapaktivitasmhs'])->name('mhs.rekap');
+    Route::resource('aktivitasmhs',DashMhsController::class);
+});
+
 require __DIR__.'/auth.php';
+//require __DIR__.'/admin.php';
+//require __DIR__.'/mhs.php';

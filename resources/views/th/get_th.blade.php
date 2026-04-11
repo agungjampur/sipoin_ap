@@ -18,6 +18,7 @@
             <th class="border border-gray-300">No</th>
             <th class="border border-gray-300 p-2">Kode Tahun Akademik</th>
             <th class="border border-gray-300">Nama Tahun Akademik</th>
+            <th class="border border-gray-300">Status</th>
             <th class="border border-gray-300">Aksi</th>
         </tr>
         </thead>
@@ -27,6 +28,17 @@
             <td class="border border-gray-400 p-2">{{ $loop->iteration + $data->firstItem()-1 }}</td>
             <td class="border border-gray-400 p-2">{{ $d->kode_thakad }}</td>
             <td class="border border-gray-400 p-2">{{ $d->nama_thakad }}</td>
+            
+            <td class="border border-gray-400 p-2"> 
+                @if($d->status == 1)
+                <span class="px-2 py-1 text-xs font-semibold text-green-700 bg-green-100 rounded-full">
+                    Aktif
+                </span>
+                @else
+                <span class="px-2 py-1 text-xs font-semibold text-red-700 bg-red-100 rounded-full">
+                    Tidak Aktif
+                </span>
+                @endif</td>
             <td class="border border-gray-400 space-x-2 text-center">
                 <div class="flex justify-center gap-2">
                     <button @click='editModal=true; editData=@json($d) ; console.log(editData)' class="bg-yellow-500 text-white px-2 py-1 rounded"> 
